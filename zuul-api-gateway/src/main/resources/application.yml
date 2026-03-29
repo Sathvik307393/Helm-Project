@@ -1,0 +1,28 @@
+server:
+  port : 9999
+
+# CORS Configuration
+cors:
+  allowed:
+    origins: "*"
+    methods: "GET,POST,PUT,DELETE,OPTIONS"
+    headers: "*"
+
+zuul:
+  routes:
+    offer:
+      path: /offer/**
+      url: http://offer:1001/api/v1
+    shoe:
+      path: /shoe/**
+      url: http://shoe:1002/api/v1
+    wishlist:
+      path: /wishlist/**
+      url: http://wishlist:1003/
+    cart:
+      path: /cart/**
+      url: http://cart:1004/api/v1
+
+# Enable CORS filter
+zuul.sensitive-headers: 
+zuul.ignored-headers: Access-Control-Allow-Credentials,Access-Control-Allow-Origin

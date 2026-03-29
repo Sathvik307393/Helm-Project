@@ -1,0 +1,19 @@
+
+replicaCount: 1
+
+image:
+  repository: sathvik2003/helm-ui
+  pullPolicy: Always
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: "v4"
+
+service:
+  type: NodePort
+  port: 8080
+  targetport: 8080
+
+container:
+  name: react-ui
+
+env:
+  hostIp: "54.84.173.117"
